@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibi × AYA — Personal Travel Panel</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="bibi.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <div class="brand-title">Bibi × AYA</div>
+      </div>
+      <a class="small" href="index.html">← към публичния сайт</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="badge">Welcome, Bibi 🎂 · Personal Edition</div>
+        <h1 class="hero-h1">Твоят нежен travel hub</h1>
+        <p class="hero-sub">Виж полетите си, запазвай пътувания, клиентски заявки и бележки. Всичко се съхранява локално на това устройство.</p>
+        <div class="card">
+          <div class="h3">Днешен примерен полет</div>
+          <ul class="small">
+            <li>✈ W6 4361 · София → Бари</li>
+            <li>Планиран: 06:00 · Обновен: 09:00</li>
+            <li>Статус: <span class="pill">Delayed (пример)</span></li>
+          </ul>
+          <p class="small">В бъдеща версия тук ще идва информация от реален Flight API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid">
+      <div class="panel">
+        <div class="h2">Моите пътувания</div>
+        <form id="trip-form">
+          <label>Дестинация</label>
+          <input id="trip-destination" placeholder="Paros, Bari, Maldives…" required />
+
+          <div class="row" style="margin-top:8px">
+            <div>
+              <label>Дати</label>
+              <input id="trip-dates" placeholder="напр. 5–10 март" />
+            </div>
+            <div>
+              <label>Бележка</label>
+              <input id="trip-notes" placeholder="романтика, море, вино…" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button type="submit" class="btn btn-primary">Запази пътуване</button>
+          </div>
+          <p class="small" style="margin-top:6px">Записва се само на този телефон/браузър, за да тестваш идеята.</p>
+        </form>
+
+        <div style="margin-top:14px">
+          <div class="h3">Съхранени пътувания</div>
+          <ul id="trip-list" class="trip-list"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="h2">Лични AYA бележки</div>
+        <textarea id="bibi-notes" class="notes" placeholder="Италия, Paros, Малдиви, road trip, винарни..."></textarea>
+        <p class="small" style="margin-top:6px">Бележките се пазят локално. С бутона „Save as PDF“ долу можеш да ги принтираш в PDF.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel">
+        <div class="h2">📨 Клиентски заявки</div>
+        <p class="small">Тук можеш да въвеждаш съобщения от клиенти – гласово, от WhatsApp или от Email. Всичко остава при теб и не се качва в облак.</p>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="voice">🎙 Voice</button>
+          <button class="tab-btn" data-tab="whatsapp">💬 WhatsApp</button>
+          <button class="tab-btn" data-tab="email">✉ Email</button>
+        </div>
+
+        <div id="tab-voice" class="tab-panel active">
+          <p class="small">Опиши или продиктувай накратко заявката. Ако браузърът ти поддържа микрофон, натисни „Start voice note“.</p>
+          <textarea id="voice-input" class="notes" placeholder="Ски от 31.01 до 07.02 2026, Gradonna Resort + St. Moritz, 3–4 нощувки..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button type="button" id="voice-start" class="btn btn-outline">Start voice note</button>
+            <button type="button" id="voice-save" class="btn btn-primary">Запази заявка</button>
+          </div>
+          <p class="small" id="voice-status"></p>
+        </div>
+
+        <div id="tab-whatsapp" class="tab-panel">
+          <p class="small">Copy-paste съобщението на клиента от WhatsApp тук.</p>
+          <textarea id="wa-input" class="notes" placeholder="Постави WhatsApp текста тук..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button type="button" id="wa-save" class="btn btn-primary">Запази заявка</button>
+          </div>
+        </div>
+
+        <div id="tab-email" class="tab-panel">
+          <p class="small">Paste съдържанието на клиентския Email – subject + body.</p>
+          <textarea id="mail-input" class="notes" placeholder="Постави имейл текста тук..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button type="button" id="mail-save" class="btn btn-primary">Запази заявка</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="h3">Записани заявки</div>
+          <ul id="request-list" class="request-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-nav">
+    <div class="container footer-inner">
+      <button id="open-offers" class="btn btn-outline">View Offers</button>
+      <button id="save-pdf" class="btn btn-ghost">Save as PDF</button>
+      <button id="go-whatsapp" class="btn btn-primary">Book with AYA</button>
+    </div>
+  </footer>
+</body>
+</html>
